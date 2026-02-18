@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+</head>
+<body>
+
+<button onclick="fertilizer()">High Fertilizer</button>
+<button onclick="organic()">Organic Amendment</button>
+
+<a-scene>
+
+  <a-sky color="#D3E0EA"></a-sky>
+
+  <!-- Soil Layer -->
+  <a-box position="0 0 -5" width="4" height="1" depth="4" color="#8B4513"></a-box>
+
+  <!-- Bacteria Cluster -->
+  <a-sphere id="bacteria" position="-1 1 -5" radius="0.4" color="blue"></a-sphere>
+
+  <!-- Fungi -->
+  <a-sphere id="fungi" position="1 1 -5" radius="0.4" color="orange"></a-sphere>
+
+  <a-text value="SDG 15 Risk"
+        position="-2 2 -5"
+        color="red"
+        id="sdgLabel">
+</a-text>
+
+
+</a-scene>
+
+<script>
+function fertilizer() {
+  document.getElementById("bacteria").setAttribute("scale", "0.5 0.5 0.5");
+  document.getElementById("fungi").setAttribute("scale", "0.5 0.5 0.5");
+  document.getElementById("sdgLabel").setAttribute("value", "SDG 15 Risk: Reduced Biodiversity");
+}
+
+function organic() {
+  document.getElementById("bacteria").setAttribute("scale", "1.5 1.5 1.5");
+  document.getElementById("fungi").setAttribute("scale", "1.5 1.5 1.5");
+  document.getElementById("sdgLabel").setAttribute("value", "Supports SDG 2 & 13");
+}
+
+</script>
+
+</body>
+</html>
